@@ -11,18 +11,22 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Clear existing data to prevent duplicates
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table('users')->truncate();
-        DB::table('countries')->truncate();
-        DB::table('ports')->truncate();
-        DB::table('positive_words')->truncate();
-        DB::table('negative_words')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        try {
+            DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+            DB::table('users')->truncate();
+            DB::table('countries')->truncate();
+            DB::table('ports')->truncate();
+            DB::table('positive_words')->truncate();
+            DB::table('negative_words')->truncate();
+            DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        } catch (\Exception $e) {
+            // Ignore truncate errors, use upsert instead
+        }
 
         // =====================
         // USERS
         // =====================
-        DB::table('users')->insert([
+        DB::table('users')->insertOrIgnore([
             [
                 'name'              => 'Administrator',
                 'email'             => 'admin@riskchain.com',
@@ -55,7 +59,7 @@ class DatabaseSeeder extends Seeder
             'resilient', 'robust', 'optimistic', 'thriving', 'opportunity',
         ];
         foreach ($positiveWords as $word) {
-            DB::table('positive_words')->insert(['word' => $word]);
+            DB::table('positive_words')->insertOrIgnore(['word' => $word]);
         }
 
         // =====================
@@ -71,7 +75,7 @@ class DatabaseSeeder extends Seeder
             'volatility', 'uncertainty', 'risk', 'damage',
         ];
         foreach ($negativeWords as $word) {
-            DB::table('negative_words')->insert(['word' => $word]);
+            DB::table('negative_words')->insertOrIgnore(['word' => $word]);
         }
 
         // =====================
@@ -95,7 +99,7 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Netherlands',     'code' => 'NL', 'region' => 'Europe',        'capital' => 'Amsterdam',      'lat' => 52.1326,  'lng' => 5.2913,   'currency_code' => 'EUR', 'currency_name' => 'Euro',               'population' => 17134872,  'flag_url' => 'https://flagcdn.com/nl.svg'],
         ];
         foreach ($countries as $country) {
-            DB::table('countries')->insert(array_merge($country, [
+            DB::table('countries')->insertOrIgnore(array_merge($country, [
                 'created_at' => now(),
                 'updated_at' => now(),
             ]));
@@ -117,10 +121,11 @@ class DatabaseSeeder extends Seeder
             ['port_name' => 'Port of Tokyo',         'country_code' => 'JP', 'country_name' => 'Japan',          'lat' => 35.6197,  'lng' => 139.7707,  'port_type' => 'Container', 'harbor_size' => 'Large'],
         ];
         foreach ($ports as $port) {
-            DB::table('ports')->insert(array_merge($port, [
+            DB::table('ports')->insertOrIgnore(array_merge($port, [
                 'created_at' => now(),
                 'updated_at' => now(),
             ]));
         }
     }
 }
+
