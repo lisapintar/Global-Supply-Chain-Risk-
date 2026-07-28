@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="id" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login – RiskChain</title>
+    <title>Masuk – RiskChain</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -16,7 +16,7 @@
 <div class="auth-card">
     <div class="text-center mb-4">
         <div class="brand">⛓ RiskChain</div>
-        <p class="text-muted small mt-1">Global Supply Chain Intelligence</p>
+        <p class="text-muted small mt-1">Platform Intelijen Rantai Pasok Global</p>
     </div>
 
     @if($errors->any())
@@ -30,29 +30,27 @@
             <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
         </div>
         <div class="mb-3">
-            <label class="form-label">Password</label>
+            <label class="form-label">Kata Sandi</label>
             <input type="password" name="password" class="form-control" required>
         </div>
         <div class="mb-3 form-check">
             <input type="checkbox" class="form-check-input" name="remember" id="remember">
-            <label class="form-check-label small" for="remember">Remember me</label>
+            <label class="form-check-label small" for="remember">Ingat saya</label>
         </div>
         <button type="submit" class="btn btn-primary w-100">
-            <i class="fas fa-sign-in-alt me-2"></i>Login
+            <i class="fas fa-sign-in-alt me-2"></i>Masuk
         </button>
     </form>
 
     <div class="text-center mt-3">
-        <span class="text-muted small">Don't have an account? </span>
-        <a href="{{ route('register') }}" class="small">Register</a>
-    </div>
-
-    <div class="mt-4 p-3 rounded" style="background:#1c2128; font-size:.78rem; color:#8b949e;">
-        <strong class="text-info">Demo accounts:</strong><br>
-        Admin: admin@riskchain.com / admin123<br>
-        User: user@riskchain.com / user1234
+        <span class="text-muted small">Belum punya akun? </span>
+        <a href="{{ route('register') }}" class="small">Daftar</a>
     </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Auto refresh halaman setiap 25 menit untuk hindari 419
+setTimeout(function() { location.reload(); }, 25 * 60 * 1000);
+</script>
 </body>
 </html>

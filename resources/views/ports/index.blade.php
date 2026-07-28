@@ -1,17 +1,17 @@
 @extends('layouts.app')
-@section('title', 'Port Monitor')
-@section('breadcrumb', 'Port Location Dashboard')
+@section('title', 'Monitor Pelabuhan')
+@section('breadcrumb', 'Dasbor Lokasi Pelabuhan')
 
 @section('content')
 <div class="row g-3">
     <!-- Sidebar -->
     <div class="col-md-3">
         <div class="card mb-3">
-            <div class="card-header"><i class="fas fa-search me-2"></i>Search Ports</div>
+            <div class="card-header"><i class="fas fa-search me-2"></i>Cari Pelabuhan</div>
             <div class="card-body">
-                <input type="text" id="portSearch" class="form-control mb-2" placeholder="Port name...">
+                <input type="text" id="portSearch" class="form-control mb-2" placeholder="Nama pelabuhan...">
                 <select id="countryFilter" class="form-select mb-2">
-                    <option value="">All Countries</option>
+                    <option value="">Semua Negara</option>
                     @foreach($countries as $c)
                         <option value="{{ $c->code }}">{{ $c->name }}</option>
                     @endforeach
@@ -23,11 +23,11 @@
         </div>
         <div class="card">
             <div class="card-header d-flex justify-content-between">
-                <span>Port List</span>
+                <span>Daftar Pelabuhan</span>
                 <span class="badge bg-secondary" id="portCount">0</span>
             </div>
             <div id="portList" style="max-height:450px;overflow-y:auto">
-                <div class="p-3 text-center text-muted small">Loading ports...</div>
+                <div class="p-3 text-center text-muted small">Memuat pelabuhan...</div>
             </div>
         </div>
     </div>
@@ -35,7 +35,7 @@
     <!-- Map -->
     <div class="col-md-9">
         <div class="card">
-            <div class="card-header"><i class="fas fa-anchor me-2 text-info"></i>World Port Map</div>
+            <div class="card-header"><i class="fas fa-anchor me-2 text-info"></i>Peta Pelabuhan Dunia</div>
             <div class="card-body p-0">
                 <div id="portMap" style="height:640px;border-radius:0 0 10px 10px;"></div>
             </div>
@@ -71,7 +71,7 @@ function loadPorts(search = '', country = '') {
 
             const listEl = document.getElementById('portList');
             if (ports.length === 0) {
-                listEl.innerHTML = '<div class="p-3 text-center text-muted small">No ports found.</div>';
+                listEl.innerHTML = '<div class="p-3 text-center text-muted small">Tidak ada pelabuhan ditemukan.</div>';
                 return;
             }
 
@@ -113,3 +113,4 @@ document.getElementById('portSearch').addEventListener('keyup', function(e) {
 loadPorts();
 </script>
 @endpush
+

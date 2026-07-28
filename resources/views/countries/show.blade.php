@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 @section('title', $country->name)
 @section('breadcrumb', 'Countries / ' . $country->name)
 
@@ -35,11 +35,11 @@
                     @csrf
                     <input type="hidden" name="country_code" value="{{ $country->code }}">
                     <button type="submit" class="btn btn-sm btn-outline-warning">
-                        <i class="fas fa-star me-1"></i>Watch
+                        <i class="fas fa-star me-1"></i>Pantau
                     </button>
                 </form>
                 <button class="btn btn-sm btn-outline-danger" id="calcRiskBtn" data-code="{{ $country->code }}">
-                    <i class="fas fa-calculator me-1"></i>Calculate Risk
+                    <i class="fas fa-calculator me-1"></i>Hitung Risiko
                 </button>
             </div>
         </div>
@@ -51,12 +51,12 @@
 <div class="row g-3 mb-4">
     <div class="col-md-8">
         <div class="card h-100">
-            <div class="card-header"><i class="fas fa-info-circle me-2 text-info"></i>Country Profile <span class="badge bg-success ms-2" style="font-size:.65rem">via REST Countries API</span></div>
+            <div class="card-header"><i class="fas fa-info-circle me-2 text-info"></i>Profil Negara <span class="badge bg-success ms-2" style="font-size:.65rem">via REST Countries API</span></div>
             <div class="card-body">
                 <div class="row g-3">
                     <div class="col-6 col-md-3 text-center">
-                        <div class="text-muted small mb-1"><i class="fas fa-users me-1"></i>Population</div>
-                        <div class="fw-bold">{{ number_format(($restData['population'] ?? $country->population) / 1e6, 1) }}M</div>
+                        <div class="text-muted small mb-1"><i class="fas fa-users me-1"></i>Populasi</div>
+                        <div class="fw-bold">{{ number_format(($restData['Populasi'] ?? $country->Populasi) / 1e6, 1) }}M</div>
                     </div>
                     <div class="col-6 col-md-3 text-center">
                         <div class="text-muted small mb-1"><i class="fas fa-ruler-combined me-1"></i>Area</div>
@@ -92,7 +92,7 @@
                     <!-- Borders -->
                     @if(!empty($restData['borders']))
                     <div class="col-12">
-                        <div class="text-muted small mb-2"><i class="fas fa-border-all me-1"></i>Bordering Countries</div>
+                        <div class="text-muted small mb-2"><i class="fas fa-border-all me-1"></i>Negara Perbatasan</div>
                         @foreach($restData['borders'] as $border)
                         <a href="{{ route('countries.show', $border) }}" class="badge me-1 text-decoration-none"
                            style="background:#1c2128;border:1px solid #21262d;font-size:.8rem;color:#8b949e">
@@ -108,7 +108,7 @@
     <div class="col-md-4">
         <!-- Currency Rate Card -->
         <div class="card mb-3">
-            <div class="card-header"><i class="fas fa-dollar-sign me-2 text-success"></i>Exchange Rate</div>
+            <div class="card-header"><i class="fas fa-dollar-sign me-2 text-success"></i>Nilai Tukar</div>
             <div class="card-body text-center py-4">
                 @foreach($restData['currencies'] ?? [] as $curCode => $cur)
                 <div class="display-6 fw-bold text-success mb-1">
@@ -122,7 +122,7 @@
         </div>
         @if(!empty($restData['google_maps']))
         <a href="{{ $restData['google_maps'] }}" target="_blank" class="btn btn-outline-secondary btn-sm w-100">
-            <i class="fas fa-map me-1"></i>View on Google Maps
+            <i class="fas fa-map me-1"></i>Lihat di Google Maps
         </a>
         @endif
     </div>
@@ -172,14 +172,14 @@
     @if($riskScore)
     <div class="col-md-6">
         <div class="card h-100">
-            <div class="card-header"><i class="fas fa-shield-alt me-2 text-danger"></i>Risk Score Breakdown</div>
+            <div class="card-header"><i class="fas fa-shield-alt me-2 text-danger"></i>Rincian Skor Risiko</div>
             <div class="card-body">
                 <div class="d-flex align-items-center gap-4 mb-4">
                     <div class="text-center">
                         <div class="display-5 fw-bold risk-{{ $riskScore->risk_level }}" style="-webkit-text-fill-color:unset">
                             {{ round($riskScore->total_score, 1) }}
                         </div>
-                        <div class="small text-muted">Total Score</div>
+                        <div class="small text-muted">Skor Total</div>
                         <span class="badge risk-{{ $riskScore->risk_level }} mt-1">{{ strtoupper($riskScore->risk_level) }}</span>
                     </div>
                     <div class="flex-grow-1">
@@ -213,7 +213,7 @@
     <div class="col-md-{{ $riskScore ? '6' : '12' }}">
         <div class="card h-100">
             <div class="card-header">
-                <i class="fas fa-cloud-sun me-2 text-info"></i>Current Weather
+                <i class="fas fa-cloud-sun me-2 text-info"></i>Cuaca Saat Ini
                 <span class="badge bg-success ms-2" style="font-size:.65rem">Open-Meteo API</span>
             </div>
             <div class="card-body">
@@ -260,25 +260,25 @@
 <div class="row g-3">
     <div class="col-md-6">
         <div class="card">
-            <div class="card-header"><i class="fas fa-chart-line me-2 text-success"></i>GDP Trend (USD Billion)</div>
+            <div class="card-header"><i class="fas fa-chart-line me-2 text-success"></i>Tren PDB (USD Miliar)</div>
             <div class="card-body"><canvas id="gdpChart" height="180"></canvas></div>
         </div>
     </div>
     <div class="col-md-6">
         <div class="card">
-            <div class="card-header"><i class="fas fa-chart-area me-2 text-warning"></i>Inflation Trend (%)</div>
+            <div class="card-header"><i class="fas fa-chart-area me-2 text-warning"></i>Tren Inflasi (%)</div>
             <div class="card-body"><canvas id="infChart" height="180"></canvas></div>
         </div>
     </div>
     <div class="col-md-6">
         <div class="card">
-            <div class="card-header"><i class="fas fa-ship me-2 text-info"></i>Exports Trend (USD Billion)</div>
+            <div class="card-header"><i class="fas fa-ship me-2 text-info"></i>Tren Ekspor (USD Miliar)</div>
             <div class="card-body"><canvas id="expChart" height="180"></canvas></div>
         </div>
     </div>
     <div class="col-md-6">
         <div class="card">
-            <div class="card-header"><i class="fas fa-boxes me-2 text-danger"></i>Imports Trend (USD Billion)</div>
+            <div class="card-header"><i class="fas fa-boxes me-2 text-danger"></i>Tren Impor (USD Miliar)</div>
             <div class="card-body"><canvas id="impChart" height="180"></canvas></div>
         </div>
     </div>
@@ -353,7 +353,7 @@ if (infData.length) {
     });
 }
 
-// Calculate Risk
+// Hitung Risiko
 document.getElementById('calcRiskBtn')?.addEventListener('click', function() {
     const code = this.dataset.code;
     this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Calculating...';
@@ -373,7 +373,7 @@ document.getElementById('calcRiskBtn')?.addEventListener('click', function() {
                 <div class="d-flex align-items-center gap-3 flex-wrap">
                     <div class="text-center">
                         <div class="fs-3 fw-bold" style="color:${col}">${d.total_score}</div>
-                        <div class="small text-muted">Total Score</div>
+                        <div class="small text-muted">Skor Total</div>
                     </div>
                     <div>
                         <span class="badge px-3 py-2 fs-6" style="background:${col}22;color:${col};border:1px solid ${col}">${d.risk_level.toUpperCase()}</span>
@@ -388,13 +388,14 @@ document.getElementById('calcRiskBtn')?.addEventListener('click', function() {
             `;
             document.getElementById('riskResult').style.display = 'block';
         }
-        this.innerHTML = '<i class="fas fa-calculator me-1"></i>Calculate Risk';
+        this.innerHTML = '<i class="fas fa-calculator me-1"></i>Hitung Risiko';
         this.disabled = false;
     })
     .catch(() => {
-        this.innerHTML = '<i class="fas fa-calculator me-1"></i>Calculate Risk';
+        this.innerHTML = '<i class="fas fa-calculator me-1"></i>Hitung Risiko';
         this.disabled = false;
     });
 });
 </script>
 @endpush
+

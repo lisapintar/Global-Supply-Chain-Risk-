@@ -47,32 +47,57 @@ class CountryController extends Controller
     {
         $country = Country::where('code', strtoupper($code))->firstOrFail();
 
-        // Fetch data dari REST Countries API (live, dengan cache 12 jam)
+        // Fetch data dari REST Countries API — hanya jika cache belum ada (cache 12 jam via Laravel Cache)
         $restData = $this->restCountries->getCountryDetail($country->code);
 
-        // Update data negara jika ada info baru dari REST Countries
-        if ($restData) {
-            $country->update([
-                'name'       => $restData['name']       ?? $country->name,
-                'capital'    => $restData['capital']    ?? $country->capital,
-                'region'     => $restData['region']     ?? $country->region,
-                'population' => $restData['population'] ?? $country->population,
-                'flag_url'   => $restData['flag_url']   ?? $country->flag_url,
-            ]);
-            $country->refresh();
+        // Update data negara hanya jika ada perubahan signifikan
+        if ($restData && !empty($restData['name'])) {
+            if ($country->flag_url !== ($restData['flag_url'] ?? $country->flag_url)) {
+                $country->update(['flag_url' => $restData['flag_url']]);
+                $country->refresh();
+            }
         }
 
-        // Economic data dari World Bank
-        $econData  = $this->worldBank->getEconomicData($country->code);
+        // Economic data — ambil dari cache dulu, fetch hanya jika belum ada
+        $cached = \App\Models\EconomicDataCache::where('country_code', $country->code)
+            ->where('cached_at', '>=', now()->subHours(24))
+            ->count();
+
+        if ($cached > 0) {
+            // Pakai data dari cache lokal
+            $gdpRows = \App\Models\EconomicDataCache::where('country_code', $country->code)->where('indicator','gdp')->orderBy('year')->get();
+            $infRows = \App\Models\EconomicDataCache::where('country_code', $country->code)->where('indicator','inflation')->orderBy('year')->get();
+            $expRows = \App\Models\EconomicDataCache::where('country_code', $country->code)->where('indicator','exports')->orderBy('year')->get();
+            $impRows = \App\Models\EconomicDataCache::where('country_code', $country->code)->where('indicator','imports')->orderBy('year')->get();
+
+            $econData = [
+                'gdp'       => $gdpRows->map(fn($r) => ['value'=>$r->value,'year'=>$r->year])->toArray(),
+                'inflation' => $infRows->map(fn($r) => ['value'=>$r->value,'year'=>$r->year])->toArray(),
+                'exports'   => $expRows->map(fn($r) => ['value'=>$r->value,'year'=>$r->year])->toArray(),
+                'imports'   => $impRows->map(fn($r) => ['value'=>$r->value,'year'=>$r->year])->toArray(),
+            ];
+        } else {
+            // Fetch dari World Bank API (background, async tidak tersedia di PHP sync)
+            $econData = $this->worldBank->getEconomicData($country->code);
+        }
+
         $gdpSeries = collect($econData['gdp']       ?? [])->sortBy('year')->values();
         $infSeries = collect($econData['inflation']  ?? [])->sortBy('year')->values();
         $expSeries = collect($econData['exports']    ?? [])->sortBy('year')->values();
         $impSeries = collect($econData['imports']    ?? [])->sortBy('year')->values();
 
-        // Weather dari Open-Meteo
-        $weatherData = $this->weather->getWeather($country->code, $country->lat, $country->lng);
+        // Weather — gunakan cache jika masih fresh (1 jam)
+        $weatherCache = \App\Models\WeatherCache::where('country_code', $country->code)
+            ->where('cached_at', '>=', now()->subHour())
+            ->first();
 
-        // Currency dari open.er-api.com
+        if ($weatherCache) {
+            $weatherData = $weatherCache->toArray();
+        } else {
+            $weatherData = $this->weather->getWeather($country->code, $country->lat, $country->lng);
+        }
+
+        // Currency dari cache lokal
         $rates    = $this->exchange->getRates('USD');
         $currRate = $rates[$country->currency_code] ?? null;
 

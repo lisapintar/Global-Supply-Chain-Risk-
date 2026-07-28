@@ -35,4 +35,12 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
         return redirect()->route('login');
     }
+
+    // Logout via GET (untuk handle 419 expired)
+    public function logoutGet(Request $request)
+    {
+        Auth::logout();
+        $request->session()->flush();
+        return redirect()->route('login');
+    }
 }

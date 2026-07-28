@@ -1,10 +1,10 @@
 @extends('layouts.app')
-@section('title', 'Countries')
-@section('breadcrumb', 'Countries')
+@section('title', 'Negara')
+@section('breadcrumb', 'Negara')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h5 class="mb-0"><i class="fas fa-globe me-2 text-primary"></i>Country Monitor</h5>
+    <h5 class="mb-0"><i class="fas fa-globe me-2 text-primary"></i>Monitor Negara</h5>
 </div>
 
 <!-- Filters -->
@@ -12,11 +12,11 @@
     <div class="card-body py-3">
         <form method="GET" class="row g-2">
             <div class="col-md-6">
-                <input type="text" name="search" class="form-control" placeholder="Search country name or code..." value="{{ request('search') }}">
+                <input type="text" name="search" class="form-control" placeholder="Cari nama negara atau kode..." value="{{ request('search') }}">
             </div>
             <div class="col-md-4">
                 <select name="region" class="form-select">
-                    <option value="">All Regions</option>
+                    <option value="">Semua Wilayah</option>
                     @foreach($regions as $region)
                         <option value="{{ $region }}" {{ request('region') == $region ? 'selected' : '' }}>{{ $region }}</option>
                     @endforeach
@@ -62,7 +62,7 @@
                     </div>
                 </div>
                 <a href="{{ route('countries.show', $country->code) }}" class="btn btn-sm btn-outline-primary w-100">
-                    <i class="fas fa-chart-line me-1"></i>View Details
+                    <i class="fas fa-chart-line me-1"></i>Lihat Detail
                 </a>
             </div>
         </div>
@@ -70,3 +70,4 @@
     @endforeach
 </div>
 @endsection
+

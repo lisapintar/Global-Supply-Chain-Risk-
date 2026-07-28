@@ -1,12 +1,12 @@
 @extends('layouts.app')
-@section('title', 'My Watchlist')
-@section('breadcrumb', 'Watchlist')
+@section('title', 'Pantauan Saya')
+@section('breadcrumb', 'Pantauan Saya')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h5 class="mb-0"><i class="fas fa-star me-2 text-warning"></i>My Monitored Countries</h5>
+    <h5 class="mb-0"><i class="fas fa-star me-2 text-warning"></i>Negara yang Saya Pantau</h5>
     <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addModal">
-        <i class="fas fa-plus me-1"></i>Add Country
+        <i class="fas fa-plus me-1"></i>Tambah Negara
     </button>
 </div>
 
@@ -14,10 +14,10 @@
 <div class="card">
     <div class="card-body text-center py-5">
         <i class="fas fa-star fa-3x text-muted mb-3"></i>
-        <h5 class="text-muted">No countries in watchlist</h5>
-        <p class="text-muted small">Add countries to monitor their risk levels</p>
+        <h5 class="text-muted">Belum ada negara di pantauan</h5>
+        <p class="text-muted small">Tambahkan negara untuk memantau tingkat risikonya</p>
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">
-            <i class="fas fa-plus me-1"></i>Add Country
+            <i class="fas fa-plus me-1"></i>Tambah Negara
         </button>
     </div>
 </div>
@@ -82,7 +82,7 @@
                     </div>
                 </div>
                 @else
-                <p class="text-muted small mb-3">No risk data calculated yet.</p>
+                <p class="text-muted small mb-3">Belum ada data risiko.</p>
                 @endif
 
                 <div class="d-flex gap-2">
@@ -91,7 +91,7 @@
                     </a>
                     <form method="POST" action="{{ route('watchlist.destroy', $w->country_code) }}">
                         @csrf @method('DELETE')
-                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Remove from watchlist?')">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hapus dari pantauan?')">
                             <i class="fas fa-trash"></i>
                         </button>
                     </form>
@@ -108,14 +108,14 @@
     <div class="modal-dialog">
         <div class="modal-content" style="background:#161b22;border:1px solid #21262d">
             <div class="modal-header" style="border-color:#21262d">
-                <h5 class="modal-title">Add Country to Watchlist</h5>
+                <h5 class="modal-title">Tambah Negara to Watchlist</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <form method="POST" action="{{ route('watchlist.store') }}">
                     @csrf
                     <div class="mb-3">
-                        <label class="form-label">Select Country</label>
+                        <label class="form-label">Pilih Negara</label>
                         <select name="country_code" class="form-select" required>
                             <option value="">— Choose country —</option>
                             @foreach($countries as $c)
@@ -124,7 +124,7 @@
                         </select>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">
-                        <i class="fas fa-star me-1"></i>Add to Watchlist
+                        <i class="fas fa-star me-1"></i>Tambah ke Pantauan
                     </button>
                 </form>
             </div>
@@ -132,3 +132,4 @@
     </div>
 </div>
 @endsection
+

@@ -16,9 +16,10 @@ class NewsService
 
     public function getNews(string $topic = 'supply chain', int $limit = 20): array
     {
-        // Return cached if < 30 min old
+        // Cek cache — hanya pakai jika bukan demo data
         $cached = NewsCache::where('category', $topic)
             ->where('cached_at', '>=', now()->subMinutes(30))
+            ->where('source', '!=', 'Demo Data')
             ->orderByDesc('published_at')
             ->limit($limit)
             ->get();
@@ -31,19 +32,25 @@ class NewsService
 
         if (!empty($apiKey) && $apiKey !== 'your_api_key_here') {
             try {
-                $response = Http::timeout(10)->get('https://gnews.io/api/v4/search', [
-                    'q'       => $topic,
-                    'lang'    => 'en',
-                    'max'     => $limit,
-                    'token'   => $apiKey,
-                ]);
+                $response = Http::timeout(20)
+                    ->withHeaders(['Accept' => 'application/json'])
+                    ->get('https://gnews.io/api/v4/search', [
+                        'q'       => $topic,
+                        'lang'    => 'en',
+                        'max'     => $limit,
+                        'token'   => $apiKey,
+                    ]);
 
                 if ($response->successful()) {
-                    $articles = $response->json()['articles'] ?? [];
-                    return $this->processAndCache($articles, $topic);
+                    $data     = $response->json();
+                    $articles = $data['articles'] ?? [];
+                    if (!empty($articles)) {
+                        return $this->processAndCache($articles, $topic);
+                    }
                 }
+                \Illuminate\Support\Facades\Log::info('GNews response: ' . $response->status() . ' - ' . substr($response->body(), 0, 300));
             } catch (\Exception $e) {
-                // fall through to demo data
+                \Illuminate\Support\Facades\Log::error('GNews error: ' . $e->getMessage());
             }
         }
 

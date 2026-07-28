@@ -23,6 +23,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/register',[RegisterController::class, 'register']);
 });
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::get('/logout',  [LoginController::class, 'logoutGet'])->name('logout.get');
 
 // Authenticated routes
 Route::middleware('auth')->group(function () {
@@ -61,6 +62,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/watchlist',            [WatchlistController::class, 'index'])->name('watchlist.index');
     Route::post('/watchlist',           [WatchlistController::class, 'store'])->name('watchlist.store');
     Route::delete('/watchlist/{code}',  [WatchlistController::class, 'destroy'])->name('watchlist.destroy');
+
+    // Sentiment Analysis Demo
+    Route::get('/sentiment',         [\App\Http\Controllers\SentimentDemoController::class, 'index'])->name('sentiment.index');
+    Route::post('/sentiment/analyze',[\App\Http\Controllers\SentimentDemoController::class, 'analyze'])->name('sentiment.analyze');
 
     // Data Visualization
     Route::get('/visualization',                     [\App\Http\Controllers\DataVisualizationController::class, 'index'])->name('visualization.index');

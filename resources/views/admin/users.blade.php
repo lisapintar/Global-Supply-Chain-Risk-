@@ -1,10 +1,10 @@
 @extends('layouts.app')
-@section('title', 'Manage Users')
-@section('breadcrumb', 'Admin / Users')
+@section('title', 'Kelola Pengguna')
+@section('breadcrumb', 'Admin / Pengguna')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h5 class="mb-0"><i class="fas fa-users me-2"></i>User Management</h5>
+    <h5 class="mb-0"><i class="fas fa-users me-2"></i>Manajemen Pengguna</h5>
     <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary">← Back</a>
 </div>
 
@@ -36,7 +36,7 @@
                         <form method="POST" action="{{ route('admin.users.delete', $u) }}" class="d-inline">
                             @csrf @method('DELETE')
                             <button type="submit" class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Delete user {{ $u->name }}?')">
+                                    onclick="return confirm('Hapus pengguna {{ $u->name }}?')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </form>
@@ -52,3 +52,4 @@
     <div class="card-footer">{{ $users->links() }}</div>
 </div>
 @endsection
+

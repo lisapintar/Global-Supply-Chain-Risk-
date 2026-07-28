@@ -1,25 +1,25 @@
 @extends('layouts.app')
-@section('title', 'Risk Scores')
-@section('breadcrumb', 'Risk Scores')
+@section('title', 'Skor Risiko')
+@section('breadcrumb', 'Skor Risiko')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2 text-warning"></i>Supply Chain Risk Scores</h5>
+    <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2 text-warning"></i>Skor Risiko Rantai Pasok</h5>
     <button class="btn btn-primary btn-sm" id="calcAllBtn">
-        <i class="fas fa-sync me-1"></i>Calculate All Countries
+        <i class="fas fa-sync me-1"></i>Hitung Semua Negara
     </button>
 </div>
 
 <div class="row g-3 mb-4">
     <div class="col-md-8">
         <div class="card">
-            <div class="card-header"><i class="fas fa-chart-bar me-2 text-info"></i>Risk Score Ranking</div>
+            <div class="card-header"><i class="fas fa-chart-bar me-2 text-info"></i>Peringkat Skor Risiko</div>
             <div class="card-body"><canvas id="rankingChart" height="150"></canvas></div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="card h-100">
-            <div class="card-header">Risk Level Distribution</div>
+            <div class="card-header">Distribusi Tingkat Risiko</div>
             <div class="card-body d-flex align-items-center justify-content-center">
                 <canvas id="distChart" height="200"></canvas>
             </div>
@@ -28,7 +28,7 @@
 </div>
 
 <div class="card">
-    <div class="card-header"><i class="fas fa-table me-2"></i>All Country Risk Data</div>
+    <div class="card-header"><i class="fas fa-table me-2"></i>Data Risiko Semua Negara</div>
     <div class="table-responsive">
         <table class="table mb-0">
             <thead>
@@ -95,7 +95,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="9" class="text-center py-4 text-muted">No risk data yet.</td></tr>
+                <tr><td colspan="9" class="text-center py-4 text-muted">Belum ada data risiko.</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -105,7 +105,7 @@
 <!-- Countries not yet calculated -->
 @if($countries->count() > $riskScores->count())
 <div class="card mt-3">
-    <div class="card-header text-warning"><i class="fas fa-clock me-2"></i>Countries Without Risk Data</div>
+    <div class="card-header text-warning"><i class="fas fa-clock me-2"></i>Negara Tanpa Data Risiko</div>
     <div class="card-body">
         @php $scoredCodes = $riskScores->pluck('country_code')->toArray(); @endphp
         <div class="d-flex flex-wrap gap-2">
@@ -196,3 +196,4 @@ document.getElementById('calcAllBtn').addEventListener('click', async function()
 });
 </script>
 @endpush
+

@@ -1,13 +1,13 @@
 @extends('layouts.app')
-@section('title', 'New Article')
-@section('breadcrumb', 'Articles / Create')
+@section('title', 'Artikel Baru')
+@section('breadcrumb', 'Artikel / Buat')
 
 @section('content')
 <div class="row justify-content-center">
     <div class="col-lg-8">
         <div class="card">
             <div class="card-header d-flex justify-content-between">
-                <span><i class="fas fa-plus me-2 text-success"></i>Create New Article</span>
+                <span><i class="fas fa-plus me-2 text-success"></i>Buat Artikel Baru</span>
                 <a href="{{ route('articles.index') }}" class="btn btn-sm btn-outline-secondary">← Back</a>
             </div>
             <div class="card-body">
@@ -31,10 +31,10 @@
                     </div>
                     <div class="mb-4 form-check">
                         <input type="checkbox" class="form-check-input" name="published" id="published" checked>
-                        <label class="form-check-label" for="published">Publish immediately</label>
+                        <label class="form-check-label" for="published">Publikasikan sekarang</label>
                     </div>
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save me-2"></i>Publish Article
+                        <i class="fas fa-save me-2"></i>Publikasikan Artikel
                     </button>
                 </form>
             </div>
@@ -42,3 +42,4 @@
     </div>
 </div>
 @endsection
+

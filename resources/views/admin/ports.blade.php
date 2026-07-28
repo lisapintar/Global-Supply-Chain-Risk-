@@ -1,14 +1,14 @@
 @extends('layouts.app')
-@section('title', 'Manage Ports')
-@section('breadcrumb', 'Admin / Ports')
+@section('title', 'Kelola Pelabuhan')
+@section('breadcrumb', 'Admin / Pelabuhan')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h5 class="mb-0"><i class="fas fa-anchor me-2 text-warning"></i>Port Dataset Management</h5>
+    <h5 class="mb-0"><i class="fas fa-anchor me-2 text-warning"></i>Manajemen Dataset Pelabuhan</h5>
     <div class="d-flex gap-2">
         <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary">← Back</a>
         <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addPortModal">
-            <i class="fas fa-plus me-1"></i>Add Port
+            <i class="fas fa-plus me-1"></i>Tambah Pelabuhan
         </button>
     </div>
 </div>
@@ -17,7 +17,7 @@
     <div class="table-responsive">
         <table class="table mb-0">
             <thead>
-                <tr><th>Port Name</th><th>Country</th><th>Coordinates</th><th>Type</th><th>Harbor</th><th>Action</th></tr>
+                <tr><th>Nama Pelabuhan</th><th>Country</th><th>Coordinates</th><th>Type</th><th>Harbor</th><th>Action</th></tr>
             </thead>
             <tbody>
                 @foreach($ports as $port)
@@ -31,7 +31,7 @@
                         <form method="POST" action="{{ route('admin.ports.delete', $port) }}" class="d-inline">
                             @csrf @method('DELETE')
                             <button type="submit" class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Delete this port?')">
+                                    onclick="return confirm('Hapus pelabuhan ini?')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </form>
@@ -44,12 +44,12 @@
     <div class="card-footer">{{ $ports->links() }}</div>
 </div>
 
-<!-- Add Port Modal -->
+<!-- Tambah Pelabuhan Modal -->
 <div class="modal fade" id="addPortModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content" style="background:#161b22;border:1px solid #21262d">
             <div class="modal-header" style="border-color:#21262d">
-                <h5 class="modal-title">Add New Port</h5>
+                <h5 class="modal-title">Tambah Pelabuhan Baru</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -57,15 +57,15 @@
                     @csrf
                     <div class="row g-2">
                         <div class="col-12">
-                            <label class="form-label">Port Name</label>
+                            <label class="form-label">Nama Pelabuhan</label>
                             <input type="text" name="port_name" class="form-control" required>
                         </div>
                         <div class="col-6">
-                            <label class="form-label">Country Code</label>
+                            <label class="form-label">Kode Negara</label>
                             <input type="text" name="country_code" class="form-control" maxlength="5" required placeholder="e.g. ID">
                         </div>
                         <div class="col-6">
-                            <label class="form-label">Country Name</label>
+                            <label class="form-label">Nama Negara</label>
                             <input type="text" name="country_name" class="form-control" required>
                         </div>
                         <div class="col-6">
@@ -90,7 +90,7 @@
                         </div>
                     </div>
                     <button type="submit" class="btn btn-primary w-100 mt-3">
-                        <i class="fas fa-plus me-1"></i>Add Port
+                        <i class="fas fa-plus me-1"></i>Tambah Pelabuhan
                     </button>
                 </form>
             </div>
@@ -98,3 +98,4 @@
     </div>
 </div>
 @endsection
+

@@ -1,21 +1,21 @@
 @extends('layouts.app')
-@section('title', 'Admin Dashboard')
-@section('breadcrumb', 'Admin / Dashboard')
+@section('title', 'Dasbor Admin')
+@section('breadcrumb', 'Admin / Dasbor')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h5 class="mb-0"><i class="fas fa-cog me-2 text-warning"></i>Admin Control Panel</h5>
-    <span class="badge bg-warning text-dark">Admin Mode</span>
+    <h5 class="mb-0"><i class="fas fa-cog me-2 text-warning"></i>Panel Kontrol Admin</h5>
+    <span class="badge bg-warning text-dark">Mode Admin</span>
 </div>
 
 <!-- Stats -->
 <div class="row g-3 mb-4">
     @foreach([
-        ['label'=>'Total Users',    'value'=>$stats['users'],    'icon'=>'fa-users',         'color'=>'#0d6efd'],
-        ['label'=>'Ports in DB',    'value'=>$stats['ports'],    'icon'=>'fa-anchor',        'color'=>'#e3b341'],
+        ['label'=>'Total Pengguna',    'value'=>$stats['users'],    'icon'=>'fa-users',         'color'=>'#0d6efd'],
+        ['label'=>'Pelabuhan di DB',    'value'=>$stats['ports'],    'icon'=>'fa-anchor',        'color'=>'#e3b341'],
         ['label'=>'Articles',       'value'=>$stats['articles'], 'icon'=>'fa-file-alt',      'color'=>'#3fb950'],
-        ['label'=>'Unread Alerts',  'value'=>$stats['alerts'],   'icon'=>'fa-bell',          'color'=>'#ff7b72'],
-        ['label'=>'Risk Analyses',  'value'=>$stats['risks'],    'icon'=>'fa-shield-alt',    'color'=>'#d2a8ff'],
+        ['label'=>'Peringatan Belum Dibaca',  'value'=>$stats['alerts'],   'icon'=>'fa-bell',          'color'=>'#ff7b72'],
+        ['label'=>'Analisis Risiko',  'value'=>$stats['risks'],    'icon'=>'fa-shield-alt',    'color'=>'#d2a8ff'],
     ] as $stat)
     <div class="col-6 col-md">
         <div class="card text-center p-3">
@@ -28,12 +28,12 @@
 </div>
 
 <div class="row g-3">
-    <!-- Recent Users -->
+    <!-- Pengguna Terbaru -->
     <div class="col-lg-6">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="fas fa-users me-2"></i>Recent Users</span>
-                <a href="{{ route('admin.users') }}" class="btn btn-sm btn-outline-primary">Manage All</a>
+                <span><i class="fas fa-users me-2"></i>Pengguna Terbaru</span>
+                <a href="{{ route('admin.users') }}" class="btn btn-sm btn-outline-primary">Kelola Semua</a>
             </div>
             <div class="table-responsive">
                 <table class="table mb-0">
@@ -57,10 +57,10 @@
     <div class="col-lg-6">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="fas fa-bell me-2 text-warning"></i>Risk Alerts</span>
+                <span><i class="fas fa-bell me-2 text-warning"></i>Peringatan Risiko</span>
                 @if($stats['alerts'] > 0)
                 <button class="btn btn-sm btn-outline-secondary" id="markAllRead">
-                    <i class="fas fa-check me-1"></i>Mark All Read
+                    <i class="fas fa-check me-1"></i>Tandai Semua Dibaca
                 </button>
                 @endif
             </div>
@@ -74,7 +74,7 @@
                     <div class="small">{{ $alert->message }}</div>
                 </div>
                 @empty
-                <div class="p-4 text-center text-muted"><i class="fas fa-check-circle text-success"></i> No alerts</div>
+                <div class="p-4 text-center text-muted"><i class="fas fa-check-circle text-success"></i> Tidak ada peringatan</div>
                 @endforelse
             </div>
         </div>
@@ -85,14 +85,14 @@
 <div class="row g-3 mt-2">
     <div class="col">
         <div class="card">
-            <div class="card-header">Quick Actions</div>
+            <div class="card-header">Aksi Cepat</div>
             <div class="card-body d-flex flex-wrap gap-2">
-                <a href="{{ route('admin.users') }}" class="btn btn-outline-primary"><i class="fas fa-users me-1"></i>Manage Users</a>
-                <a href="{{ route('admin.ports') }}" class="btn btn-outline-warning"><i class="fas fa-anchor me-1"></i>Manage Ports</a>
-                <a href="{{ route('risk.index') }}" class="btn btn-outline-danger"><i class="fas fa-calculator me-1"></i>Risk Engine</a>
-                <a href="{{ route('articles.create') }}" class="btn btn-outline-success"><i class="fas fa-plus me-1"></i>New Article</a>
+                <a href="{{ route('admin.users') }}" class="btn btn-outline-primary"><i class="fas fa-users me-1"></i>Kelola Pengguna</a>
+                <a href="{{ route('admin.ports') }}" class="btn btn-outline-warning"><i class="fas fa-anchor me-1"></i>Kelola Pelabuhan</a>
+                <a href="{{ route('risk.index') }}" class="btn btn-outline-danger"><i class="fas fa-calculator me-1"></i>Mesin Risiko</a>
+                <a href="{{ route('articles.create') }}" class="btn btn-outline-success"><i class="fas fa-plus me-1"></i>Artikel Baru</a>
                 <button class="btn btn-outline-info" id="syncCountriesBtn">
-                    <i class="fas fa-sync me-1"></i>Sync Countries (REST API)
+                    <i class="fas fa-sync me-1"></i>Sinkron Negara (REST API)
                 </button>
             </div>
         </div>
@@ -115,14 +115,15 @@ document.getElementById('syncCountriesBtn')?.addEventListener('click', function(
     fetch('/countries/sync-api')
         .then(r => r.json())
         .then(data => {
-            alert('Sync complete! Updated: ' + data.updated + ' countries.');
-            this.innerHTML = '<i class="fas fa-sync me-1"></i>Sync Countries (REST API)';
+            alert('Sinkronisasi selesai! Diperbarui: ' + data.updated + ' negara.');
+            this.innerHTML = '<i class="fas fa-sync me-1"></i>Sinkron Negara (REST API)';
             this.disabled = false;
         })
         .catch(() => {
-            this.innerHTML = '<i class="fas fa-sync me-1"></i>Sync Countries (REST API)';
+            this.innerHTML = '<i class="fas fa-sync me-1"></i>Sinkron Negara (REST API)';
             this.disabled = false;
         });
 });
 </script>
 @endpush
+

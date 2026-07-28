@@ -15,7 +15,7 @@
 <div class="auth-card">
     <div class="text-center mb-4">
         <div class="brand">⛓ RiskChain</div>
-        <p class="text-muted small mt-1">Create your account</p>
+        <p class="text-muted small mt-1">Buat akun Anda</p>
     </div>
 
     @if($errors->any())
@@ -25,7 +25,7 @@
     <form method="POST" action="{{ route('register') }}">
         @csrf
         <div class="mb-3">
-            <label class="form-label">Name</label>
+            <label class="form-label">Nama</label>
             <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>
         </div>
         <div class="mb-3">
@@ -33,19 +33,20 @@
             <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
         </div>
         <div class="mb-3">
-            <label class="form-label">Password</label>
+            <label class="form-label">Kata Sandi</label>
             <input type="password" name="password" class="form-control" required>
         </div>
         <div class="mb-3">
-            <label class="form-label">Confirm Password</label>
+            <label class="form-label">Konfirmasi Kata Sandi</label>
             <input type="password" name="password_confirmation" class="form-control" required>
         </div>
-        <button type="submit" class="btn btn-primary w-100">Register</button>
+        <button type="submit" class="btn btn-primary w-100">Daftar</button>
     </form>
     <div class="text-center mt-3">
-        <a href="{{ route('login') }}" class="small">Already have an account? Login</a>
+        <a href="{{ route('login') }}" class="small">Sudah punya akun? Masuk</a>
     </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

@@ -28,7 +28,7 @@
                 </div>
             </div>
             <div class="card-footer d-flex gap-2">
-                <a href="{{ route('articles.index') }}" class="btn btn-outline-secondary btn-sm">← All Articles</a>
+                <a href="{{ route('articles.index') }}" class="btn btn-outline-secondary btn-sm">← Semua Artikel</a>
                 @can('update', $article)
                     <a href="{{ route('articles.edit', $article) }}" class="btn btn-outline-primary btn-sm">
                         <i class="fas fa-edit me-1"></i>Edit
@@ -37,7 +37,7 @@
                 @can('delete', $article)
                     <form method="POST" action="{{ route('articles.destroy', $article) }}" class="d-inline">
                         @csrf @method('DELETE')
-                        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Delete?')">
+                        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Hapus?')">
                             <i class="fas fa-trash me-1"></i>Delete
                         </button>
                     </form>
@@ -47,3 +47,4 @@
     </div>
 </div>
 @endsection
+

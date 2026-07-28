@@ -1,12 +1,12 @@
 @extends('layouts.app')
-@section('title', 'Articles')
-@section('breadcrumb', 'Articles')
+@section('title', 'Artikel')
+@section('breadcrumb', 'Artikel')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h5 class="mb-0"><i class="fas fa-file-alt me-2 text-info"></i>Analysis Articles</h5>
+    <h5 class="mb-0"><i class="fas fa-file-alt me-2 text-info"></i>Artikel Analisis</h5>
     <a href="{{ route('articles.create') }}" class="btn btn-primary btn-sm">
-        <i class="fas fa-plus me-1"></i>New Article
+        <i class="fas fa-plus me-1"></i>Artikel Baru
     </a>
 </div>
 
@@ -31,14 +31,14 @@
         <div class="d-flex justify-content-between align-items-center">
             <span class="text-muted small"><i class="fas fa-user me-1"></i>{{ $article->user->name ?? 'Unknown' }}</span>
             <div class="d-flex gap-2">
-                <a href="{{ route('articles.show', $article) }}" class="btn btn-sm btn-outline-primary">Read More</a>
+                <a href="{{ route('articles.show', $article) }}" class="btn btn-sm btn-outline-primary">Baca Selengkapnya</a>
                 @can('update', $article)
                     <a href="{{ route('articles.edit', $article) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
                 @endcan
                 @can('delete', $article)
                     <form method="POST" action="{{ route('articles.destroy', $article) }}" class="d-inline">
                         @csrf @method('DELETE')
-                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this article?')">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hapus artikel ini?')">
                             <i class="fas fa-trash"></i>
                         </button>
                     </form>
@@ -51,10 +51,11 @@
 <div class="card">
     <div class="card-body text-center py-5">
         <i class="fas fa-file-alt fa-3x text-muted mb-3"></i>
-        <h5 class="text-muted">No articles yet</h5>
-        <a href="{{ route('articles.create') }}" class="btn btn-primary mt-2">Write First Article</a>
+        <h5 class="text-muted">Belum ada artikel</h5>
+        <a href="{{ route('articles.create') }}" class="btn btn-primary mt-2">Tulis Artikel Pertama</a>
     </div>
 </div>
 @endforelse
 {{ $articles->links() }}
 @endsection
+
